@@ -52,7 +52,7 @@ cd polyglot-finance-mfe
 2. Установите зависимости и соберите микрофронтенды:
 ```bash
 npm run install:all
-npm run build:all
+npm run start
 ```
 
 3. Запустите хост-приложение:
