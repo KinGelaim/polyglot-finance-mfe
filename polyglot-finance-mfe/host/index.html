@@ -5,20 +5,9 @@
   <title>Финансовый Полиглот</title>
   <link rel="stylesheet" href="style.css">
 
-  <!-- 1. Vue микрофронтенд -->
+  <!-- Подключение бандлов микрофронтендов -->
   <script type="module" src="http://localhost:5001/src/main.js"></script>
-
-  <!-- 2. React: инициализация Vite React Fast Refresh -->
-  <script type="module">
-    import RefreshRuntime from 'http://localhost:5002/@react-refresh'
-    RefreshRuntime.injectIntoGlobalHook(window)
-    window.$RefreshReg$ = () => {}
-    window.$RefreshSig$ = () => (type) => type
-    window.__vite_plugin_react_preamble_installed__ = true
-  </script>
-  
-  <!-- Подключение самого React-компонента -->
-  <script type="module" src="http://localhost:5002/src/main.jsx"></script>
+  <script type="module" src="http://localhost:5002/react-bundle.js"></script>
 </head>
 <body>
   <header>
@@ -42,6 +31,7 @@
     <!-- Блок 3: Angular -->
     <section class="card angular-border">
       <h3>3. Применение скидки (Angular)</h3>
+      <mfe-angular-slider></mfe-angular-slider>
     </section>
   </main>
 
