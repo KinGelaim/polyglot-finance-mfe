@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MFE Vue — Standalone Dev</title>
+    <style>
+      body {
+        font-family: sans-serif;
+        padding: 2rem;
+        background: #f0fdf4;
+      }
+      .sandbox {
+        max-width: 400px;
+        margin: 0 auto;
+        background: white;
+        padding: 1.5rem;
+        border-radius: 8px;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      }
+      .log {
+        margin-top: 1rem;
+        padding: 0.5rem;
+        background: #e2e8f0;
+        font-size: 0.85rem;
+        border-radius: 4px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="sandbox">
+      <h2>Vue MFE Dev Sandbox</h2>
+      <!-- Сам кастомный тег -->
+      <mfe-vue-input></mfe-vue-input>
+
+      <!-- Лог для отладки событий прямо на странице разработки -->
+      <div class="log" id="debug-log">
+        События пока не отправлялись.
+      </div>
+    </div>
+
+    <!-- Точка входа -->
+    <script type="module" src="/src/main.js"></script>
+
+    <!-- Небольшой скрипт для отладки событий в песочнице -->
+    <script>
+      window.addEventListener('rubles-changed', (e) => {
+        document.getElementById('debug-log').innerHTML = 
+          `Поймано событие <b>rubles-changed</b>: ${JSON.stringify(e.detail)}`;
+      });
+    </script>
+  </body>
+</html>
