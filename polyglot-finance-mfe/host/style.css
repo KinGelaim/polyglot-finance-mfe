@@ -1,0 +1,78 @@
+:root {
+  --vue-color: #42b883;
+  --react-color: #61dafb;
+  --angular-color: #dd0031;
+  --bg-color: #f4f6f8;
+  --card-bg: #ffffff;
+  --text-main: #2c3e50;
+}
+
+body {
+  margin: 0;
+  padding: 2rem;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-main);
+}
+
+header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+header h1 {
+  margin-bottom: 0.5rem;
+}
+
+header p {
+  color: #666;
+}
+
+.vertical-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.card {
+  background: var(--card-bg);
+  padding: 1.5rem;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  border-left: 6px solid #ccc;
+}
+
+/* Цветовые акценты под каждый фреймворк */
+.vue-border {
+  border-left-color: var(--vue-color);
+}
+
+.react-border {
+  border-left-color: var(--react-color);
+}
+
+.angular-border {
+  border-left-color: var(--angular-color);
+}
+
+.card h3 {
+  margin-top: 0;
+  margin-bottom: 1rem;
+  font-size: 1.1rem;
+}
+
+footer {
+  max-width: 600px;
+  margin: 2rem auto 0;
+}
+
+.summary-box {
+  background: #2b2d42;
+  color: #edf2f4;
+  padding: 1.5rem;
+  border-radius: 8px;
+  font-size: 1.1rem;
+  line-height: 1.6;
+}
