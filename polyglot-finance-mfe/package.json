@@ -1,0 +1,28 @@
+{
+  "name": "polyglot-finance-mfe",
+  "version": "1.0.0",
+  "description": "Multi-framework microfrontend application (Host + Vue 3 + React + Angular)",
+  "private": true,
+  "scripts": {
+    "install:all": "npm install && npm run install:vue && npm run install:react && npm run install:angular",
+    "install:vue": "npm --prefix mfe-vue install",
+    "install:react": "npm --prefix mfe-react install",
+    "install:angular": "npm --prefix mfe-angular install",
+    
+    "dev:host": "serve host -p 3000 --cors",
+    "dev:vue": "npm --prefix mfe-vue run dev",
+    "dev:react": "npm --prefix mfe-react run dev",
+    "dev:angular": "npm --prefix mfe-angular run start",
+    
+    "start": "concurrently -k -p \"[{name}]\" -n \"HOST,VUE,REACT,ANGULAR\" -c \"magenta,green,cyan,red\" \"npm run dev:host\" \"npm run dev:vue\" \"npm run dev:react\" \"npm run dev:angular\"",
+
+    "build:vue": "npm --prefix mfe-vue run build",
+    "build:react": "npm --prefix mfe-react run build",
+    "build:angular": "npm --prefix mfe-angular run build",
+    "build": "npm run build:vue && npm run build:react && npm run build:angular"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "serve": "^14.2.4"
+  }
+}

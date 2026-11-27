@@ -4,10 +4,10 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "dev:watch": "vite build --watch",
-    "build": "vite build",
-    "preview": "vite preview"
+    "build:watch": "vite build --watch --emptyOutDir=false",
+    "serve:dist": "serve dist -p 5002 --cors",
+    "dev": "concurrently -k -p \"[{name}]\" -n \"BUILD,SERVE\" -c \"yellow,blue\" \"npm run build:watch\" \"npm run serve:dist\"",
+    "build": "vite build"
   },
   "dependencies": {
     "react": "^18.3.1",
@@ -15,6 +15,8 @@
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^4.3.0",
+    "concurrently": "^10.0.7",
+    "serve": "^14.2.8",
     "vite": "^5.0.0"
   }
 }
