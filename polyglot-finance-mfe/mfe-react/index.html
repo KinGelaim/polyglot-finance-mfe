@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MFE React — Standalone Dev</title>
+    <style>
+      body {
+        font-family: sans-serif;
+        padding: 2rem;
+        background: #f0f9ff;
+      }
+      .sandbox {
+        max-width: 450px;
+        margin: 0 auto;
+        background: white;
+        padding: 1.5rem;
+        border-radius: 8px;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      }
+      .mock-controls {
+        margin-top: 1.5rem;
+        padding-top: 1rem;
+        border-top: 1px solid #e2e8f0;
+      }
+      button {
+        padding: 0.4rem 0.8rem;
+        margin-right: 0.5rem;
+        margin-bottom: 0.5rem;
+        cursor: pointer;
+        border: 1px solid #0284c7;
+        background: #e0f2fe;
+        border-radius: 4px;
+      }
+      button:hover {
+        background: #bae6fd;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="sandbox">
+      <h2>React MFE Dev Sandbox</h2>
+      
+      <!-- Сам кастомный тег React -->
+      <mfe-react-converter></mfe-react-converter>
+
+      <!-- Симулятор Vue для удобной изолированной разработки -->
+      <div class="mock-controls">
+        <p><small>Симуляция событий из Vue-блока:</small></p>
+        <button onclick="sendRubles(500)">Отправить 500 ₽</button>
+        <button onclick="sendRubles(2500)">Отправить 2500 ₽</button>
+        <button onclick="sendRubles(10000)">Отправить 10000 ₽</button>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.jsx"></script>
+
+    <script>
+      function sendRubles(amount) {
+        window.dispatchEvent(
+          new CustomEvent('rubles-changed', {
+            detail: { amount }
+          })
+        );
+      }
+    </script>
+  </body>
+</html>

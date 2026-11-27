@@ -5,8 +5,20 @@
   <title>Финансовый Полиглот</title>
   <link rel="stylesheet" href="style.css">
 
-  <!-- Подключение бандлов микрофронтендов -->
+  <!-- 1. Vue микрофронтенд -->
   <script type="module" src="http://localhost:5001/src/main.js"></script>
+
+  <!-- 2. React: инициализация Vite React Fast Refresh -->
+  <script type="module">
+    import RefreshRuntime from 'http://localhost:5002/@react-refresh'
+    RefreshRuntime.injectIntoGlobalHook(window)
+    window.$RefreshReg$ = () => {}
+    window.$RefreshSig$ = () => (type) => type
+    window.__vite_plugin_react_preamble_installed__ = true
+  </script>
+  
+  <!-- Подключение самого React-компонента -->
+  <script type="module" src="http://localhost:5002/src/main.jsx"></script>
 </head>
 <body>
   <header>
@@ -24,6 +36,7 @@
     <!-- Блок 2: React -->
     <section class="card react-border">
       <h3>2. Конвертер EUR (React)</h3>
+      <mfe-react-converter></mfe-react-converter>
     </section>
 
     <!-- Блок 3: Angular -->
