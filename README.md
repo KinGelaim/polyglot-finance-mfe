@@ -6,6 +6,7 @@
 
 Каркас страницы (Host) управляет разметкой и связывает три независимых микроприложения (MFE), каждое из которых написано на своем фреймворке:
 
+```text
 [ Host: Vanilla JS / HTML / CSS ]
 ↓
 [ MFE 1: Vue 3 ] -> Ввод базовой суммы (RUB)
@@ -15,6 +16,7 @@
 [ MFE 3: Angular ] -> Расчет скидки (Slider)
 ↓ (CustomEvent / EventBus)
 [ Host: Vanilla JS ] -> Итоговое резюме
+```
 
 ## Стек технологий
 
@@ -43,7 +45,7 @@ polyglot-finance-mfe/
 
 1. Клонируйте репозиторий:
 ```bash
-git clone https://github.com/your-username/polyglot-finance-mfe.git
+git clone https://github.com/KinGelaim/polyglot-finance-mfe.git
 cd polyglot-finance-mfe
 ```
 
