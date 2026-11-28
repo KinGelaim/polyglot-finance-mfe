@@ -6,11 +6,11 @@
 
 * **Тег:** `<mfe-angular-slider>`
 * **Входные события (Input Events):**
-  * `rubles-changed` — базовая цена в рублях.
+  * `euros-changed` — базовая цена в евро (после конвертации в React).
     * `detail: { amount: number }`
 * **Выходные события (Output Events):**
   * `discount-applied` — отправляется при изменении процента скидки или входной суммы.
-    * `detail: { base: number, discount: number, final: number }`
+    * `detail: { base: number, discount: number, final: number }` (все суммы в EUR)
 
 ## Запуск песочницы (Standalone)
 

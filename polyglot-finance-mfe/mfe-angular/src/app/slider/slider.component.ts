@@ -33,7 +33,7 @@ import { FormsModule } from '@angular/forms';
 
       <div class="calc-result">
         <span class="label">Цена со скидкой:</span>
-        <span class="value">{{ discountedTotal | number:'1.2-2' }} ₽</span>
+        <span class="value">{{ discountedTotal | number:'1.2-2' }} €</span>
       </div>
     </div>
   `,
@@ -87,33 +87,33 @@ import { FormsModule } from '@angular/forms';
   `]
 })
 export class SliderComponent implements OnInit, OnDestroy {
-  baseRubles: number = 0;
+  baseEuros: number = 0;
   discount: number = 10; // начальная скидка 10%
   discountedTotal: number = 0;
 
-  private rublesListener: any;
+  private eurosListener: any;
 
   constructor(private cdr: ChangeDetectorRef) {}
 
   ngOnInit() {
     this.calculate();
 
-    // Слушаем шину событий от Vue
-    this.rublesListener = (event: CustomEvent) => {
+    // Слушаем шину событий от React (сумма уже переведена в евро)
+    this.eurosListener = (event: CustomEvent) => {
       if (event.detail && typeof event.detail.amount === 'number') {
-        this.baseRubles = event.detail.amount;
+        this.baseEuros = event.detail.amount;
         this.calculate();
         // В Web Components нужно форсировать Change Detection при внешних CustomEvent
         this.cdr.detectChanges();
       }
     };
 
-    window.addEventListener('rubles-changed', this.rublesListener);
+    window.addEventListener('euros-changed', this.eurosListener);
   }
 
   ngOnDestroy() {
-    if (this.rublesListener) {
-      window.removeEventListener('rubles-changed', this.rublesListener);
+    if (this.eurosListener) {
+      window.removeEventListener('euros-changed', this.eurosListener);
     }
   }
 
@@ -122,13 +122,13 @@ export class SliderComponent implements OnInit, OnDestroy {
   }
 
   private calculate() {
-    this.discountedTotal = this.baseRubles * (1 - this.discount / 100);
+    this.discountedTotal = this.baseEuros * (1 - this.discount / 100);
 
     // Отправляем итоговое событие для хоста
     window.dispatchEvent(
       new CustomEvent('discount-applied', {
         detail: {
-          base: this.baseRubles,
+          base: this.baseEuros,
           discount: this.discount,
           final: this.discountedTotal
         },

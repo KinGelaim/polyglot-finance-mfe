@@ -49,9 +49,9 @@
     <mfe-angular-slider></mfe-angular-slider>
 
     <div class="mock-controls">
-      <p><small>Симуляция базовой суммы из Vue:</small></p>
-      <button onclick="mockInput(1000)">1 000 ₽</button>
-      <button onclick="mockInput(5000)">5 000 ₽</button>
+      <p><small>Симуляция суммы в EUR после конвертера React:</small></p>
+      <button onclick="mockInput(10)">10 €</button>
+      <button onclick="mockInput(50)">50 €</button>
     </div>
 
     <div class="log-box" id="host-event-log">
@@ -61,7 +61,7 @@
 
   <script>
     function mockInput(amount) {
-      window.dispatchEvent(new CustomEvent('rubles-changed', {
+      window.dispatchEvent(new CustomEvent('euros-changed', {
         detail: { amount }
       }));
     }

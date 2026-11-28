@@ -6,9 +6,11 @@
 
 * **Тег:** `<mfe-react-converter>`
 * **Входные события (Input Events):**
-  * `rubles-changed` — ожидает получение базовой суммы.
+  * `rubles-changed` — ожидает получение базовой суммы в рублях.
     * `detail: { amount: number }`
-* **Выходные события (Output Events):** Нет
+* **Выходные события (Output Events):**
+  * `euros-changed` — отправляется после конвертации в евро (курс 1 € = 100 ₽).
+    * `detail: { amount: number }` — сумма в EUR
 
 ## 🛠 Запуск в режиме разработки (Standalone)
 

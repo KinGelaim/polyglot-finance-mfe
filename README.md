@@ -4,18 +4,18 @@
 
 ## Концепция проекта
 
-Каркас страницы (Host) управляет разметкой и связывает три независимых микроприложения (MFE), каждое из которых написано на своем фреймворке:
+Каркас страницы (Host) управляет разметкой и связывает три независимых микроприложения (MFE), каждое из которых написано на своем фреймворке. Данные текут строго по цепочке: Vue шлёт сумму в рублях в React, React переводит её в евро по фиксированному курсу и передаёт дальше в Angular, Angular применяет скидку к сумме в евро и отправляет итог в Host:
 
 ```text
 [ Host: Vanilla JS / HTML / CSS ]
 ↓
-[ MFE 1: Vue 3 ] -> Ввод базовой суммы (RUB)
-↓ (CustomEvent / EventBus)
-[ MFE 2: React ] -> Конвертация в EUR по курсу
-↓ (CustomEvent / EventBus)
-[ MFE 3: Angular ] -> Расчет скидки (Slider)
-↓ (CustomEvent / EventBus)
-[ Host: Vanilla JS ] -> Итоговое резюме
+[ MFE 1: Vue 3 ]         -> Ввод базовой суммы (RUB)
+↓ (CustomEvent rubles-changed, detail: { amount: number })
+[ MFE 2: React ]         -> Конвертация в EUR по курсу 1 € = 100 ₽
+↓ (CustomEvent euros-changed, detail: { amount: number })
+[ MFE 3: Angular ]       -> Расчет скидки от суммы в EUR (Slider)
+↓ (CustomEvent discount-applied, detail: { base, discount, final })
+[ Host: Vanilla JS ]     -> Итоговое резюме (EUR)
 ```
 
 ## Стек технологий
